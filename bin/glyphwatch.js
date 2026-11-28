@@ -127,6 +127,34 @@ function pipedIn() {
   }
 }
 
+/**
+ * Read stdin if text actually arrives. An empty or closed stdin (as in most CI
+ * runs) gives null, and so does one that stays silent, so the folder gets scanned.
+ */
+function probeStdin(wait = 400) {
+  return new Promise((resolve) => {
+    const chunks = [];
+    let got = false;
+    const finish = (value) => {
+      clearTimeout(timer);
+      process.stdin.removeAllListeners();
+      resolve(value);
+    };
+    const timer = setTimeout(() => {
+      if (!got) {
+        process.stdin.pause();
+        finish(null);
+      }
+    }, wait);
+    process.stdin.on("data", (c) => {
+      got = true;
+      chunks.push(c);
+    });
+    process.stdin.on("end", () => finish(got ? Buffer.concat(chunks).toString("utf8") : null));
+    process.stdin.on("error", () => finish(null));
+  });
+}
+
 async function readStdin() {
   const chunks = [];
   for await (const c of process.stdin) chunks.push(c);
@@ -150,7 +178,12 @@ async function main() {
   if (o.version) return void process.stdout.write(`glyphwatch ${VERSION}\n`);
 
   const minimum = o.all ? "info" : "warning";
-  const useStdin = o.paths.includes("-") || (!o.paths.length && pipedIn());
+  let piped = null;
+  if (!o.paths.length && !o.paths.includes("-")) {
+    if (pipedIn()) piped = await readStdin();
+    else if (!process.stdin.isTTY) piped = await probeStdin(); // Windows pipes don't report as pipes
+  }
+  const useStdin = o.paths.includes("-") || piped !== null;
   const totals = { danger: 0, warning: 0, info: 0 };
   const report = [];
   let flagged = 0;
@@ -179,7 +212,7 @@ async function main() {
   };
 
   if (useStdin) {
-    const text = await readStdin();
+    const text = piped ?? (await readStdin());
     const mode = o.mode ?? "prose";
     if (o.clean) return void process.stdout.write(clean(text, { mode }));
     handle("(standard input)", text, mode, null);

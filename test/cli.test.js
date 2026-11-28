@@ -71,6 +71,12 @@ test("warnings alone pass unless --strict", () => {
   assert.equal(run(["--strict", "only-warning.js"]).status, 1);
 });
 
+test("piped text is scanned even without -, on every system", () => {
+  const r = run([], "abc\u200bdef\n");
+  assert.match(r.stdout, /\(standard input\)/);
+  assert.equal(run(["--strict"], "abc\u200bdef\n").status, 1);
+});
+
 test("text from standard input, and --clean", () => {
   const r = run(["-"], "hello\u200bworld\n");
   assert.match(r.stdout, /\(standard input\)\n {2}1:6 +warning +U\+200B/);
