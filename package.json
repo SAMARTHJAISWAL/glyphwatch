@@ -1,0 +1,14 @@
+{
+  "name": "glyphwatch",
+  "version": "0.1.0",
+  "description": "Find the characters you can't see: invisible characters, Trojan Source, lookalike letters and hidden AI instructions. CLI, CI check and web page.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "glyphwatch": "bin/glyphwatch.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/scan.test.js test/cli.test.js",
+    "build": "node scripts/build.mjs"
+  }
+}

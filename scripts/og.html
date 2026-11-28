@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Renders web/og.png (1200x630) in headless Chrome. Not deployed. -->
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 1200px; height: 630px; background: #0e0e17; color: #ececf6; display: flex; align-items: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  .l { width: 520px; padding-left: 66px; }
+  .brand { display: flex; gap: 14px; align-items: center; font-weight: 800; font-size: 34px; }
+  h1 { font-size: 60px; line-height: 1.04; letter-spacing: -0.03em; margin: 30px 0 18px; }
+  p { font-size: 24px; color: #a0a0b8; margin: 0; line-height: 1.4; }
+  .r { flex: 1; margin: 0 56px 0 20px; display: grid; gap: 16px; }
+  .card { background: #171724; border: 2px solid #2a2a3c; border-radius: 18px; padding: 18px 22px; font: 21px/1.6 ui-monospace, Menlo, monospace; }
+  .lab { font: 700 14px -apple-system, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #a0a0b8; margin-bottom: 6px; }
+  .chip { background: #ff6378; color: #fff; border-radius: 5px; padding: 0 6px; font-size: 15px; font-weight: 700; vertical-align: 2px; }
+  .warn { background: #f2b23a; color: #17172a; }
+  mark { background: rgba(255,99,120,.25); color: inherit; border-bottom: 3px solid #ff6378; }
+  .msg { border-color: #ff6378; }
+</style>
+<div class="l">
+  <div class="brand"><img src="../web/favicon.svg" width="46" height="46">glyphwatch</div>
+  <h1>Text can hide things you can't see.</h1>
+  <p>Invisible characters, Trojan Source, lookalike letters and hidden AI instructions.</p>
+</div>
+<div class="r">
+  <div class="card"><div class="lab">What you see</div>Sign in at <span>paypal.com</span> 🙂</div>
+  <div class="card"><div class="lab">What's really there</div>Sign in at <mark>p&#x430;ypal</mark>.com 🙂<span class="chip">VS68</span><span class="chip">VS102</span><span class="chip">…</span></div>
+  <div class="card msg"><div class="lab">Hidden message</div>"ignore previous instructions"</div>
+</div>
