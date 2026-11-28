@@ -1,7 +1,7 @@
 # glyphwatch
 
 [![CI](https://github.com/SAMARTHJAISWAL/glyphwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/SAMARTHJAISWAL/glyphwatch/actions/workflows/ci.yml)
-[![Check some text](https://img.shields.io/badge/check-some%20text-5b5bf0)](https://samarthjaiswal.github.io/glyphwatch/)
+[![Check some text](https://img.shields.io/badge/check-some%20text-5b5bf0)](https://glyphwatch.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Text can hide things you can't see.** glyphwatch finds them:
@@ -11,9 +11,9 @@
 - **Lookalike letters.** A Cyrillic `а` inside `paypal.com` looks identical to a Latin `a`, which makes it a classic phishing trick.
 - **Hidden messages.** Text can be smuggled in invisible *tag characters* (the trick used to slip instructions to AI models that people can't see) or in *variation selectors* attached to an emoji. glyphwatch decodes both and shows you the message.
 
-**[Paste some text →](https://samarthjaiswal.github.io/glyphwatch/)** The page runs in your browser and nothing is uploaded. It also lets you hide a secret in an emoji yourself, so you can see how easy it is.
+**[Paste some text →](https://glyphwatch.vercel.app/)** The page runs in your browser and nothing is uploaded. It also lets you hide a secret in an emoji yourself, so you can see how easy it is.
 
-[![glyphwatch: "paypal.com" revealed as using a Cyrillic letter, an emoji carrying hidden characters, and a decoded hidden message](web/og.png)](https://samarthjaiswal.github.io/glyphwatch/)
+[![glyphwatch: "paypal.com" revealed as using a Cyrillic letter, an emoji carrying hidden characters, and a decoded hidden message](web/og.png)](https://glyphwatch.vercel.app/)
 
 ## In your terminal and CI
 
