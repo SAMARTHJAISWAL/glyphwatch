@@ -3,7 +3,7 @@
 
 import { execFileSync } from "node:child_process";
 import { fstatSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { atLeast, clean, scan } from "../src/scan.js";
 import { groups, renderFile, summary } from "../src/report.js";
 
@@ -195,7 +195,7 @@ async function main() {
       const ignored = st.isDirectory() ? ignoreRules(root) : () => false;
       const files = st.isDirectory() ? filesIn(root) : [root];
       for (const path of files) {
-        if (ignored(relative(root, path).split("\\").join("/"))) continue;
+        if (ignored(relative(root, path).split(sep).join("/"))) continue;
         let text;
         try {
           text = readText(path);
@@ -203,7 +203,8 @@ async function main() {
           continue;
         }
         if (text === null) continue;
-        const name = relative(process.cwd(), path) || path;
+        // forward slashes on every system, so reports and JSON read the same everywhere
+        const name = (relative(process.cwd(), path) || path).split(sep).join("/");
         handle(name, text, o.mode ?? (PROSE.test(path) ? "prose" : "code"), (fixed) => writeFileSync(path, fixed));
       }
     }
