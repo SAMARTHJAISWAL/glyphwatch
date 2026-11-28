@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>glyphwatch — find the characters you can't see</title>
+  <meta name="description" content="Paste any text to reveal invisible characters, Trojan Source tricks, fake lookalike letters and hidden AI instructions. Clean it in one click. Runs in your browser; nothing is uploaded.">
+  <meta property="og:title" content="glyphwatch — find the characters you can't see">
+  <meta property="og:description" content="Invisible characters, Trojan Source, lookalike letters and hidden AI instructions: paste text and see what's really there.">
+  <meta property="og:image" content="https://glyphwatch.vercel.app/og.png">
+  <meta property="og:url" content="https://glyphwatch.vercel.app/">
+  <link rel="canonical" href="https://glyphwatch.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#5b5bf0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26">glyphwatch</a>
+      <a href="https://github.com/SAMARTHJAISWAL/glyphwatch">GitHub</a>
+    </header>
+
+    <section class="hero">
+      <h1>Text can hide things you can't see.</h1>
+      <p class="lede">Invisible characters, letters from other alphabets posing as Latin ones, code that runs differently from how it reads, and instructions hidden from people but read by AI. Paste anything to see what's really there.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-check" aria-selected="true" aria-controls="check">Check text</button>
+      <button role="tab" id="tab-hide" aria-selected="false" aria-controls="hide">Hide a message</button>
+    </div>
+
+    <section id="check" role="tabpanel" aria-labelledby="tab-check">
+      <div class="examples">
+        <span>Try:</span>
+        <button data-ex="ai" type="button">Hidden AI instructions</button>
+        <button data-ex="trojan" type="button">Trojan Source</button>
+        <button data-ex="phish" type="button">Lookalike link</button>
+        <button data-ex="emoji" type="button">Message in an emoji</button>
+        <button data-ex="pdf" type="button">Copied from a document</button>
+      </div>
+      <textarea id="input" rows="7" spellcheck="false" placeholder="Paste text, code, a prompt, a link or a username…" aria-label="Text to check"></textarea>
+      <div class="mode">
+        <label><input type="radio" name="mode" value="prose" checked> Prose</label>
+        <label><input type="radio" name="mode" value="code"> Code</label>
+        <span class="small">Code mode is stricter about spaces and direction marks.</span>
+      </div>
+      <div id="verdict" class="verdict" hidden></div>
+      <div id="messages"></div>
+      <h3 id="seen-h" hidden>What's really there</h3>
+      <pre id="seen" class="seen" hidden></pre>
+      <ul id="list" class="list"></ul>
+      <div class="actions" id="actions" hidden>
+        <button id="copy-clean" type="button">Copy clean text</button>
+        <span class="small" id="clean-note"></span>
+      </div>
+    </section>
+
+    <section id="hide" role="tabpanel" aria-labelledby="tab-hide" hidden>
+      <p>Hide a secret inside ordinary-looking text, paste it anywhere, and see whether anyone notices. (glyphwatch will.)</p>
+      <label class="field">What people see
+        <input id="carrier" value="🙂" maxlength="200">
+      </label>
+      <label class="field">Your secret
+        <input id="secret" value="Meet me at the library at 9." maxlength="300">
+      </label>
+      <div class="mode">
+        <label><input type="radio" name="how" value="emoji" checked> In variation selectors (any text)</label>
+        <label><input type="radio" name="how" value="tags"> In tag characters (ASCII only, the AI trick)</label>
+      </div>
+      <div class="out">
+        <div id="hidden-out" class="hidden-out"></div>
+        <p class="small" id="hidden-info"></p>
+        <div class="actions">
+          <button id="copy-hidden" type="button">Copy it</button>
+          <button id="check-hidden" type="button" class="ghost">Check it with glyphwatch</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cli">
+      <h2>Check a whole codebase</h2>
+      <p>The same scanner runs in your terminal and in CI. It exits with an error when something dangerous turns up.</p>
+      <pre class="cmd">npx github:SAMARTHJAISWAL/glyphwatch</pre>
+      <p class="small">It's private by design: this page runs entirely in your browser, and nothing you paste leaves it.</p>
+    </section>
+  </main>
+  <footer><a href="https://github.com/SAMARTHJAISWAL/glyphwatch">Source on GitHub</a> · MIT</footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
